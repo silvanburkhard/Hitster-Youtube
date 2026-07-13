@@ -1,3 +1,3 @@
-# hitster_youtube
+# Hitster Youtube
 
 A new Flutter project.
