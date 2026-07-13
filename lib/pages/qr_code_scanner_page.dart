@@ -1,0 +1,238 @@
+import 'package:collection/collection.dart';
+import 'package:flutter/material.dart';
+import 'package:mobile_scanner/mobile_scanner.dart';
+
+class QrCodeScannerPage extends StatefulWidget {
+  const QrCodeScannerPage({super.key});
+
+  @override
+  State<QrCodeScannerPage> createState() => _QrCodeScannerPageState();
+}
+
+class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
+  final MobileScannerController _controller = MobileScannerController(
+    detectionSpeed: DetectionSpeed.noDuplicates,
+    facing: CameraFacing.back,
+  );
+
+  // Verhindert parallele Verarbeitung mehrerer Scans
+  bool _isProcessing = false;
+  bool _isFlashlightOn = false;
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _onDetect(BarcodeCapture barcodeCapture) async {
+    if (_isProcessing) return;
+    _isProcessing = true;
+
+    final code = barcodeCapture.barcodes.firstOrNull?.rawValue;
+
+    if (code == null || code.isEmpty) {
+      _isProcessing = false;
+      return;
+    }
+
+    if (!mounted) {
+      _isProcessing = false;
+      return;
+    }
+
+    try {
+      await _controller.stop();
+    } catch (e) {
+      debugPrint('Fehler beim Stoppen des Scanners: $e');
+    }
+
+    // Whitespace/Newlines aus dem QR-Code entfernen; die eigentliche
+    // Normalisierung (Protokoll, www., Kartennummer-Fallback) übernimmt
+    // DatabaseHelper.getSongByHitsterUrl.
+    final String targetUrl = code.trim();
+
+    debugPrint('Suche in DB nach URL: $targetUrl');
+
+    if (mounted) {
+      await Navigator.of(
+        context,
+      ).pushNamed('/audio_player_page', arguments: targetUrl);
+    }
+
+    // Scanner nach Rückkehr von der AudioPlayerPage neu starten – nur wenn
+    // die Seite noch existiert (der User könnte z.B. über die App-Leiste
+    // komplett zurückgesprungen sein, während gescannt wurde).
+    if (mounted) {
+      try {
+        await _controller.start();
+      } catch (e) {
+        debugPrint('Fehler beim Starten des Scanners: $e');
+      }
+    }
+
+    _isProcessing = false;
+  }
+
+  Future<void> _toggleTorch() async {
+    try {
+      await _controller.toggleTorch();
+      if (mounted) {
+        setState(() {
+          _isFlashlightOn = !_isFlashlightOn;
+        });
+      }
+    } catch (e) {
+      debugPrint('Fehler beim Schalten der Taschenlampe: $e');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    const double scanSize = 280.0;
+    final double screenHeight = MediaQuery.of(context).size.height;
+
+    return Scaffold(
+      backgroundColor: Colors.black,
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        automaticallyImplyLeading: false,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.close, color: Colors.white, size: 35),
+            onPressed: () {
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                '/homepage',
+                (route) => false,
+              );
+            },
+          ),
+          const SizedBox(width: 15),
+        ],
+      ),
+      body: Stack(
+        children: [
+          MobileScanner(controller: _controller, onDetect: _onDetect),
+          Positioned.fill(
+            child: CustomPaint(
+              painter: ScannerOverlayPainter(scanAreaSize: scanSize),
+            ),
+          ),
+          Center(
+            child: CustomPaint(
+              size: const Size(scanSize, scanSize),
+              painter: HitsterFramePainter(),
+            ),
+          ),
+          Positioned(
+            top: (screenHeight / 2) + (scanSize / 2) + 30,
+            left: 0,
+            right: 0,
+            child: const Padding(
+              padding: EdgeInsets.symmetric(horizontal: 40),
+              child: Text(
+                'Scanne die Rückseite der nächsten Hitster-Karte',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w400,
+                  shadows: [Shadow(blurRadius: 10, color: Colors.black)],
+                ),
+              ),
+            ),
+          ),
+          Positioned(
+            bottom: 60,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: IconButton(
+                icon: Icon(
+                  _isFlashlightOn
+                      ? Icons.flashlight_off_rounded
+                      : Icons.flashlight_on_rounded,
+                  color: Colors.white,
+                  size: 40,
+                ),
+                onPressed: _toggleTorch,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class ScannerOverlayPainter extends CustomPainter {
+  final double scanAreaSize;
+  const ScannerOverlayPainter({required this.scanAreaSize});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final backgroundPaint = Paint()..color = Colors.black.withAlpha(115);
+    final screenPath = Path()
+      ..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
+    final cutOutPath = Path()
+      ..addRect(
+        Rect.fromCenter(
+          center: Offset(size.width / 2, size.height / 2),
+          width: scanAreaSize,
+          height: scanAreaSize,
+        ),
+      );
+
+    final combinedPath = Path.combine(
+      PathOperation.difference,
+      screenPath,
+      cutOutPath,
+    );
+    canvas.drawPath(combinedPath, backgroundPaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant ScannerOverlayPainter oldDelegate) =>
+      oldDelegate.scanAreaSize != scanAreaSize;
+}
+
+class HitsterFramePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = const Color(0xFFE91E63)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+
+    const double len = 45;
+
+    // Ecken des Scan-Rahmens
+    canvas.drawLine(Offset.zero, const Offset(len, 0), paint);
+    canvas.drawLine(Offset.zero, const Offset(0, len), paint);
+    canvas.drawLine(Offset(size.width, 0), Offset(size.width - len, 0), paint);
+    canvas.drawLine(Offset(size.width, 0), Offset(size.width, len), paint);
+    canvas.drawLine(Offset(0, size.height), Offset(len, size.height), paint);
+    canvas.drawLine(
+      Offset(0, size.height),
+      Offset(0, size.height - len),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width - len, size.height),
+      paint,
+    );
+    canvas.drawLine(
+      Offset(size.width, size.height),
+      Offset(size.width, size.height - len),
+      paint,
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+}
