@@ -47,7 +47,3 @@ flutter run
 ## Status
 
 🚧 This project is currently in **beta**. Feedback and bug reports are welcome!
-
-## License
-
-_Add your license here._
