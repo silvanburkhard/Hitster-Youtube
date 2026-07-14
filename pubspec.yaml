@@ -12,8 +12,10 @@ dependencies:
     sdk: flutter
   http: ^1.6.0
   just_audio: ^0.10.6
+  just_audio_background: ^0.0.1-beta.17
   mobile_scanner: ^7.2.0
   path: ^1.9.1
+  permission_handler: ^12.0.3
   sqflite: ^2.4.3
   url_launcher: ^6.3.2
   youtube_explode_dart: ^2.5.3
@@ -28,9 +30,9 @@ dev_dependencies:
 flutter_icons:
   android: true
   ios: true
-  adaptive_icon_background: "assets/Hitster App Icon.png"
-  adaptive_icon_foreground: "assets/Hitster App Icon.png"
-  image_path: "assets/Hitster App Icon.png"
+  adaptive_icon_background: "assets/Icon.png"
+  adaptive_icon_foreground: "assets/Icon.png"
+  image_path: "assets/Icon.png"
 
 flutter:
   uses-material-design: true

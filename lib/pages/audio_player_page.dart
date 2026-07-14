@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:hitster_youtube/services/database_helper.dart';
+import 'package:hitster_youtube/main.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 import 'package:just_audio/just_audio.dart';
 
@@ -13,7 +14,7 @@ class AudioPlayerPage extends StatefulWidget {
 
 class _AudioPlayerPageState extends State<AudioPlayerPage> {
   final YoutubeExplode _yt = YoutubeExplode();
-  final AudioPlayer _audioPlayer = AudioPlayer();
+  StreamSubscription? _playingSub;
 
   bool _isLoading = false;
   bool _isPlaying = false;
@@ -22,11 +23,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   String? _resolvedYouTubeUrl;
   String? _audioError;
 
-  // 'android' liefert bei Audio-Only-Streams einen 403-Fehler, da der Client
-  // ein PO-Token verlangt. 'androidSdkless' ist der offizielle Fix dafür
-  // (gleicher Android-Client, aber ohne das Feld, das den Token-Check
-  // auslöst) und sollte deshalb an erster Stelle stehen. ios/androidVr/tv
-  // dienen als Fallback, falls ein einzelner Client mal blockiert wird.
   static const _clients = [
     YoutubeApiClient.androidVr,
     YoutubeApiClient.safari,
@@ -34,17 +30,13 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   ];
 
   static const _networkTimeout = Duration(seconds: 12);
-
-  // Einfacher In-Memory-Cache: Wird dieselbe Karte kurz danach nochmal
-  // gescannt, muss die Stream-URL nicht erneut über alle Clients aufgelöst
-  // werden.
   static final Map<String, String> _audioUrlCache = {};
 
   @override
   void initState() {
     super.initState();
 
-    _audioPlayer.playerStateStream.listen((state) {
+    _playingSub = audioHandler.player.playerStateStream.listen((state) {
       if (mounted) {
         setState(() {
           _isPlaying = state.playing;
@@ -70,7 +62,11 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
   @override
   void dispose() {
     _yt.close();
-    _audioPlayer.dispose();
+    _playingSub?.cancel();
+    // Musik stoppen, sobald die Page verlassen wird - schliesst auch die
+    // Notification. Der audioHandler selbst bleibt am Leben (App-Singleton),
+    // nur die aktuelle Wiedergabe wird beendet.
+    audioHandler.stop();
     super.dispose();
   }
 
@@ -80,13 +76,6 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     return song['URL'] as String?;
   }
 
-  /// Extrahiert die 11-stellige YouTube-Video-ID direkt per Regex, statt
-  /// vorher `_yt.videos.get(url)` aufzurufen. Der `videos.get`-Call nutzt
-  /// intern den Default-Client und war damit ein zusätzlicher, unnötiger
-  /// Fehlerpunkt: schlug er fehl, brach das Laden komplett ab, obwohl die
-  /// eigentlichen Stream-Clients weiter unten funktioniert hätten. Deckt
-  /// normale watch-URLs, youtu.be-Kurzlinks, music.youtube.com und
-  /// zeitgestempelte URLs ab.
   String? _extractVideoId(String url) {
     final patterns = [
       RegExp(r'(?:v=|\/)([0-9A-Za-z_-]{11})(?:[?&#]|$)'),
@@ -161,10 +150,16 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
       }
 
       if (!mounted) return;
-      await _audioPlayer.setUrl(audioUrl);
+      await audioHandler.loadAudioSource(
+        Uri.parse(audioUrl),
+        title: 'Hitster Youtube',
+        artUri: Uri.parse(
+          'https://play-lh.googleusercontent.com/3X0Pjum2TQaWbezw18MIIC9vTNmJpgxF-p2-Nmi1_UObHoqW3AK-sdeo8KFuEMqWTQ3wmvLh5DSkUwD6Or-nHg=w480-h960',
+        ),
+      );
 
       if (!mounted) return;
-      _audioPlayer.play();
+      audioHandler.play();
     } catch (e) {
       if (!mounted) return;
       setState(() {
@@ -188,10 +183,10 @@ class _AudioPlayerPageState extends State<AudioPlayerPage> {
     if (_isInvalidCode || _resolvedYouTubeUrl == null) return;
 
     if (_isPlaying) {
-      await _audioPlayer.pause();
+      await audioHandler.pause();
     } else {
-      if (_audioPlayer.audioSource != null) {
-        _audioPlayer.play();
+      if (audioHandler.player.audioSource != null) {
+        audioHandler.play();
       } else {
         _loadAudioFromScannedLink();
       }
