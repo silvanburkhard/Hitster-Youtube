@@ -1,5 +1,9 @@
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:hitster_youtube/services/app_settings.dart';
+import 'package:hitster_youtube/services/connection_status.dart';
+import 'package:hitster_youtube/theme.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QrCodeScannerPage extends StatefulWidget {
@@ -11,18 +15,36 @@ class QrCodeScannerPage extends StatefulWidget {
 
 class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
   final MobileScannerController _controller = MobileScannerController(
-    detectionSpeed: DetectionSpeed.noDuplicates,
+    // Nicht noDuplicates: Android merkt sich damit auch Codes ausserhalb des
+    // Rahmens und ignoriert sie danach im Rahmen.
+    detectionSpeed: DetectionSpeed.normal,
     facing: CameraFacing.back,
   );
 
   // Verhindert parallele Verarbeitung mehrerer Scans
   bool _isProcessing = false;
-  bool _isFlashlightOn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    isOffline.addListener(_onConnectionChanged);
+  }
 
   @override
   void dispose() {
+    isOffline.removeListener(_onConnectionChanged);
     _controller.dispose();
     super.dispose();
+  }
+
+  // Unter der Offline-Seite soll die Kamera nicht weiterscannen
+  Future<void> _onConnectionChanged() async {
+    if (_isProcessing) return;
+    try {
+      await (isOffline.value ? _controller.stop() : _controller.start());
+    } catch (e) {
+      debugPrint('Fehler beim Umschalten des Scanners: $e');
+    }
   }
 
   Future<void> _onDetect(BarcodeCapture barcodeCapture) async {
@@ -41,14 +63,15 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
       return;
     }
 
+    if (AppSettings.instance.vibrateOnScan) HapticFeedback.vibrate();
+
     try {
       await _controller.stop();
     } catch (e) {
       debugPrint('Fehler beim Stoppen des Scanners: $e');
     }
 
-    // Whitespace/Newlines aus dem QR-Code entfernen; die eigentliche
-    // Normalisierung (Protokoll, www., Kartennummer-Fallback) übernimmt
+    // Whitespace/Newlines aus dem QR-Code entfernen; http(s):// ignoriert
     // DatabaseHelper.getSongByHitsterUrl.
     final String targetUrl = code.trim();
 
@@ -77,11 +100,6 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
   Future<void> _toggleTorch() async {
     try {
       await _controller.toggleTorch();
-      if (mounted) {
-        setState(() {
-          _isFlashlightOn = !_isFlashlightOn;
-        });
-      }
     } catch (e) {
       debugPrint('Fehler beim Schalten der Taschenlampe: $e');
     }
@@ -90,7 +108,7 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
   @override
   Widget build(BuildContext context) {
     const double scanSize = 280.0;
-    final double screenHeight = MediaQuery.of(context).size.height;
+    final Size screenSize = MediaQuery.sizeOf(context);
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -115,7 +133,16 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
       ),
       body: Stack(
         children: [
-          MobileScanner(controller: _controller, onDetect: _onDetect),
+          MobileScanner(
+            controller: _controller,
+            onDetect: _onDetect,
+            // Nur Codes im sichtbaren Rahmen erkennen
+            scanWindow: Rect.fromCenter(
+              center: screenSize.center(Offset.zero),
+              width: scanSize,
+              height: scanSize,
+            ),
+          ),
           Positioned.fill(
             child: CustomPaint(
               painter: ScannerOverlayPainter(scanAreaSize: scanSize),
@@ -128,7 +155,7 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
             ),
           ),
           Positioned(
-            top: (screenHeight / 2) + (scanSize / 2) + 30,
+            top: (screenSize.height / 2) + (scanSize / 2) + 30,
             left: 0,
             right: 0,
             child: const Padding(
@@ -151,12 +178,15 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
             right: 0,
             child: Center(
               child: IconButton(
-                icon: Icon(
-                  _isFlashlightOn
-                      ? Icons.flashlight_off_rounded
-                      : Icons.flashlight_on_rounded,
-                  color: Colors.white,
-                  size: 40,
+                icon: ValueListenableBuilder(
+                  valueListenable: _controller,
+                  builder: (context, state, _) => Icon(
+                    state.torchState == TorchState.on
+                        ? Icons.flashlight_off_rounded
+                        : Icons.flashlight_on_rounded,
+                    color: Colors.white,
+                    size: 40,
+                  ),
                 ),
                 onPressed: _toggleTorch,
               ),
@@ -203,7 +233,7 @@ class HitsterFramePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = const Color(0xFFE91E63)
+      ..color = accentColor
       ..style = PaintingStyle.stroke
       ..strokeWidth = 6
       ..strokeCap = StrokeCap.round;

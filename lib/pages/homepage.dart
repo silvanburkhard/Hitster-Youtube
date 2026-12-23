@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:hitster_youtube/theme.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class Homepage extends StatelessWidget {
@@ -13,21 +14,26 @@ class Homepage extends StatelessWidget {
         backgroundColor: Colors.transparent,
         elevation: 0,
         automaticallyImplyLeading: false,
-        // Symmetrie links: 15px Abstand zum Rand
+        // 15px Abstand zum Rand
         leadingWidth: 70,
         leading: Padding(
           padding: const EdgeInsets.only(left: 15),
           child: IconButton(
+            tooltip: 'Hilfe',
             icon: const Icon(Icons.help_outline, color: Colors.white, size: 35),
             onPressed: () =>
                 launchUrl(Uri.parse('https://hitstergame.com/de-de/faq/')),
           ),
         ),
-        // Symmetrie rechts: 15px Abstand zum Rand
         actions: [
           IconButton(
-            icon: const Icon(Icons.settings, color: Colors.white, size: 35),
-            onPressed: () {},
+            tooltip: 'Einstellungen',
+            icon: const Icon(
+              Icons.settings_outlined,
+              color: Colors.white,
+              size: 35,
+            ),
+            onPressed: () => Navigator.pushNamed(context, '/settings_page'),
           ),
           const SizedBox(width: 15),
         ],
@@ -36,13 +42,7 @@ class Homepage extends StatelessWidget {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            colors: [Color(0xFF6CD6FB), Color(0xFF6F51D2)],
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-          ),
-        ),
+        decoration: appBackground,
         child: Stack(
           alignment: Alignment.center,
           children: [
@@ -56,7 +56,7 @@ class Homepage extends StatelessWidget {
                 width: 260,
                 height: 260,
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.12),
+                  color: Colors.white.withValues(alpha: 0.05),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -68,7 +68,7 @@ class Homepage extends StatelessWidget {
                 width: 260,
                 height: 260,
                 decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.10),
+                  color: Colors.white.withValues(alpha: 0.05),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -106,12 +106,12 @@ class Homepage extends StatelessWidget {
                       style: TextStyle(
                         fontSize: 92,
                         fontWeight: FontWeight.w900,
-                        color: const Color(0xFFFF2B6D),
+                        color: accentColor,
                         letterSpacing: -1.5,
                         shadows: [
                           Shadow(
                             blurRadius: 18,
-                            color: Colors.pink.shade200.withValues(alpha: 0.8),
+                            color: accentColor.withValues(alpha: 0.5),
                           ),
                         ],
                       ),
@@ -128,66 +128,19 @@ class Homepage extends StatelessWidget {
 
                 const SizedBox(height: 110),
 
-                // READ RULES BUTTON
-                SizedBox(
-                  width: 260,
-                  height: 55,
-                  child: OutlinedButton(
-                    style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: Colors.white, width: 3),
-                      shape: const StadiumBorder(),
-                    ),
-                    onPressed: () {
-                      launchUrl(
-                        Uri.parse('https://hitstergame.com/de-de/spielregeln/'),
-                      );
-                    },
-                    child: const Text(
-                      "LIES DIE SPIELREGELN",
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
+                ElevatedButton(
+                  onPressed: () =>
+                      Navigator.pushNamed(context, '/qr_code_scanner_page'),
+                  child: const Text('STARTE EIN SPIEL'),
                 ),
 
-                const SizedBox(height: 30),
+                const SizedBox(height: 16),
 
-                const Text(
-                  "ODER",
-                  style: TextStyle(
-                    fontSize: 18,
-                    color: Colors.white,
-                    fontWeight: FontWeight.w700,
+                OutlinedButton(
+                  onPressed: () => launchUrl(
+                    Uri.parse('https://hitstergame.com/de-de/spielregeln/'),
                   ),
-                ),
-
-                const SizedBox(height: 30),
-
-                // START GAME BUTTON
-                SizedBox(
-                  width: 260,
-                  height: 55,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.white,
-                      foregroundColor: Colors.black,
-                      shape: const StadiumBorder(),
-                      elevation: 5,
-                    ),
-                    onPressed: () {
-                      Navigator.pushNamed(context, '/qr_code_scanner_page');
-                    },
-                    child: const Text(
-                      "STARTE EIN SPIEL",
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                  ),
+                  child: const Text('LIES DIE SPIELREGELN'),
                 ),
 
                 const SizedBox(height: 60),

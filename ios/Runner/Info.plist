@@ -2,12 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>UIBackgroundModes</key>
-  <array>
-    <string>audio</string>
-  </array>
 	<key>NSCameraUsageDescription</key>
-	<string></string>
+	<string>Die Kamera wird benötigt, um die QR-Codes auf den Hitster-Karten zu scannen.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string></string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

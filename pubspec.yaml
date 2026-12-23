@@ -1,31 +1,29 @@
 name: 'hitster_youtube'
-description: "A new Flutter project."
+description: "Companion app for the Hitster card game that plays songs from YouTube."
 publish_to: 'none'
-version: 0.1.0+1
+version: 1.0.0-beta.2+2
 
 environment:
   sdk: ^3.12.2
 
 dependencies:
-  audio_service: ^0.18.19
   flutter:
     sdk: flutter
-  http: ^1.6.0
-  just_audio: ^0.10.6
-  just_audio_background: ^0.0.1-beta.17
   mobile_scanner: ^7.2.0
   path: ^1.9.1
-  permission_handler: ^12.0.3
   sqflite: ^2.4.3
   url_launcher: ^6.3.2
-  youtube_explode_dart: ^2.5.3
-
-
+  material_ui: any
+  collection: any
+  youtube_player: ^4.0.3
+  shared_preferences: ^2.5.6
+  wakelock_plus: ^1.8.2
 dev_dependencies:
   flutter_launcher_icons: ^0.14.4
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.3.6
 
 flutter_icons:
   android: true
@@ -37,6 +35,6 @@ flutter_icons:
 flutter:
   uses-material-design: true
   assets:
-    - assets/
+    - assets/hitster-de.db
 
 
