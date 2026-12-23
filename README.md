@@ -1,16 +1,42 @@
-# Hitster YouTube
+<p align="center">
+  <img src="docs/images/banner.png" alt="Hitster YouTube: scan a card, hear the song, guess the year" width="100%">
+</p>
 
-A Flutter companion app for the [Hitster](https://hitstergame.com/) card game. Scan a card's QR code and play the matching song from YouTube. The app's interface is in German.
+<p align="center">
+  <a href="https://github.com/silvanburkhard/Hitster-Youtube/releases"><img src="https://img.shields.io/github/v/release/silvanburkhard/Hitster-Youtube?include_prereleases&label=release&color=FF2B6D" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/status-beta-6A2673" alt="Status: beta">
+  <img src="https://img.shields.io/badge/Android-7.0%2B-3F3B8B?logo=android&logoColor=white" alt="Android 7.0 or newer">
+  <img src="https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white" alt="Built with Flutter">
+</p>
+
+<p align="center">
+  A companion app for the <a href="https://hitstergame.com/">Hitster</a> card game.<br>
+  Scan a card's QR code and play the matching song from YouTube. The interface is in German.
+</p>
+
+<p align="center">
+  <a href="https://github.com/silvanburkhard/Hitster-Youtube/releases"><b>Download</b></a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#development">Development</a> ·
+  <a href="#known-limitations">Known limitations</a>
+</p>
+
+## Screenshots
+
+| Start | Scan | Listen | Settings |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/images/home.png" alt="Start screen" width="200"> | <img src="docs/images/scanner.png" alt="QR code scanner with a card in the frame" width="200"> | <img src="docs/images/player.png" alt="Player with pause button and covered video" width="200"> | <img src="docs/images/settings.png" alt="Settings" width="200"> |
 
 ## Features
 
-- 📷 **QR code scanning**: scan Hitster cards with the camera, with optional vibration and a torch button
-- 🔍 **Local card database**: over 45,000 cards from more than 30 countries and regions, bundled with the app
-- 🎵 **YouTube playback**: songs play through the official YouTube player, with the video covered so it doesn't give away the answer
-- 💡 **Show solution**: reveals the year, title, artist and video at the tap of a button
-- ⏱️ **Play time per song**: pause automatically after 15, 30 or 60 seconds, or play the whole song
-- 📶 **Offline detection**: the app tells you when the connection drops and continues once it is back
-- ⚙️ **Settings**: autoplay, audio output (Android), solution button, keeping the screen on, and vibration
+| | |
+| --- | --- |
+| 📷 **QR code scanning** | Scan cards with the camera, with a torch button and optional vibration |
+| 🔍 **Card database** | Over 45,000 cards from more than 30 countries and regions, bundled with the app |
+| 🎵 **YouTube playback** | The official YouTube player, with the video covered so it doesn't give away the answer |
+| 💡 **Show solution** | Reveals the year, title, artist and video at the tap of a button |
+| ⏱️ **Play time per song** | Pause after 15, 30 or 60 seconds, or play the whole song |
+| 📶 **Offline detection** | Tells you when the connection drops and continues once it is back |
 
 ## Installation
 
@@ -73,6 +99,6 @@ The `song_liste` folder contains the song list as Excel and CSV files, plus PDFs
 
 ## Status
 
-🚧 This project is currently in **beta**. Feedback and bug reports are welcome!
+🚧 This project is currently in **beta**. Feedback and bug reports are welcome in the [issues](https://github.com/silvanburkhard/Hitster-Youtube/issues).
 
-This is an unofficial fan project and is not affiliated with Hitster or YouTube.
+<sub>This is an unofficial fan project and is not affiliated with Hitster or YouTube.</sub>
