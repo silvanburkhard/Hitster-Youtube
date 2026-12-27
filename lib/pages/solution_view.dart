@@ -1,3 +1,4 @@
+import 'package:hitster_youtube/services/app_locale.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Jahr, Titel und Interpret einer Karte, passend in jeden Platz verkleinert.
@@ -48,10 +49,10 @@ class SolutionView extends StatelessWidget {
                 style: const TextStyle(color: Colors.white, fontSize: 18),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Im Zweifel gilt das Jahr auf der Karte.',
+              Text(
+                context.l10n.yearHint,
                 textAlign: TextAlign.center,
-                style: TextStyle(color: Colors.white70, fontSize: 14),
+                style: const TextStyle(color: Colors.white70, fontSize: 14),
               ),
             ],
           ),

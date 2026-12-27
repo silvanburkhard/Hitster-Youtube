@@ -1,12 +1,12 @@
 {
-    "name": "hitster_youtube",
-    "short_name": "hitster_youtube",
+    "name": "Hitster Youtube",
+    "short_name": "Hitster Youtube",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
-    "orientation": "portrait-primary",
+    "background_color": "#2E1A47",
+    "theme_color": "#2E1A47",
+    "description": "Begleit-App zum Kartenspiel Hitster: Karte scannen und den Song von YouTube hören.",
+    "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
         {

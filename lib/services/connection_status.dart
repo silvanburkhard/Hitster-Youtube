@@ -1,10 +1,15 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter/widgets.dart';
+import 'package:hitster_youtube/services/youtube_reachable_io.dart'
+    if (dart.library.js_interop) 'package:hitster_youtube/services/youtube_reachable_web.dart';
 
 /// true, solange YouTube nicht erreichbar ist.
 final isOffline = ValueNotifier(false);
+
+/// false, solange der Kartenstapel offen ist: Er spielt selbst keine Songs,
+/// und die Offline-Seite würde den QR-Code verdecken.
+final needsConnection = ValueNotifier(true);
 
 /// Prüft die Verbindung sofort und danach alle 5 Sekunden, solange die App
 /// sichtbar ist.
@@ -23,9 +28,7 @@ Future<void> checkConnection() async {
   // Zwei Versuche, damit ein kurzer Aussetzer nicht das Spiel unterbricht
   for (var attempt = 0; attempt < 2; attempt++) {
     try {
-      await InternetAddress.lookup(
-        'www.youtube.com',
-      ).timeout(const Duration(seconds: 2));
+      await reachYoutube().timeout(const Duration(seconds: 2));
       isOffline.value = false;
       return;
     } on Exception {

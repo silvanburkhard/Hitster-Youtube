@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hitster_youtube/services/database_helper.dart';
+import 'package:hitster_youtube/services/solo_game.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
@@ -82,4 +83,39 @@ void main() {
       }
     },
   );
+
+  test('Songlisten zeigen jede Version vollständig und ohne Doppel', () async {
+    await helper.loadSongCounts();
+    final counts = helper.songCounts.value;
+    for (final edition in SoloPack.editions) {
+      final songs = await helper.getAllSongs(edition);
+      expect(songs, isNotEmpty, reason: edition.id);
+      expect(counts[edition.id], songs.length, reason: edition.id);
+      expect(songs.map((s) => s.url).toSet(), hasLength(songs.length));
+    }
+    final original = await helper.getAllSongs(SoloPack.editions.first);
+    expect(original, hasLength(308));
+    expect(original.first.artist, 'Rudi Carrell');
+  });
+
+  test('jede Version reicht für eine ganze Solo-Partie', () async {
+    final db = await helper.database;
+    final sets = await db.rawQuery(
+      'SELECT DISTINCT "Set" FROM "hitster-weitere"',
+    );
+    expect(
+      {for (final pack in SoloPack.editions) pack.id},
+      {'de', 'de-aaaa0026', for (final row in sets) row['Set']},
+    );
+    await helper.loadSoloCounts();
+    final counts = helper.soloCounts.value;
+    expect(counts['de'], 308);
+    for (final pack in [...SoloPack.featured, ...SoloPack.editions]) {
+      final songs = await helper.getSoloSongs(pack);
+      expect(songs.length, greaterThan(30), reason: pack.id);
+      expect(counts[pack.id], songs.length, reason: pack.id);
+      expect(songs.map((s) => s.url).toSet(), hasLength(songs.length));
+      expect(songs.map((s) => s.year), everyElement(greaterThan(1880)));
+    }
+  });
 }

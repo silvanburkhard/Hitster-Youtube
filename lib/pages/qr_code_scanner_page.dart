@@ -1,5 +1,11 @@
+import 'dart:math';
+
 import 'package:collection/collection.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:hitster_youtube/pages/appear.dart';
+import 'package:hitster_youtube/services/app_locale.dart';
+import 'package:hitster_youtube/services/haptics.dart';
 import 'package:hitster_youtube/services/app_settings.dart';
 import 'package:hitster_youtube/services/connection_status.dart';
 import 'package:hitster_youtube/theme.dart';
@@ -98,6 +104,7 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
   }
 
   Future<void> _toggleTorch() async {
+    haptic(HapticFeedback.lightImpact);
     try {
       await _controller.toggleTorch();
     } catch (e) {
@@ -107,8 +114,10 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
 
   @override
   Widget build(BuildContext context) {
-    const double scanSize = 280.0;
     final Size screenSize = MediaQuery.sizeOf(context);
+    final double scanSize = min(280, screenSize.height * 0.45);
+    // Im Querformat eines Handys liegt die Lampe neben statt unter dem Text
+    final isLow = screenSize.height < 600;
 
     return Scaffold(
       backgroundColor: Colors.black,
@@ -121,6 +130,7 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
           IconButton(
             icon: const Icon(Icons.close, color: Colors.white, size: 35),
             onPressed: () {
+              haptic(HapticFeedback.lightImpact);
               Navigator.pushNamedAndRemoveUntil(
                 context,
                 '/homepage',
@@ -149,21 +159,23 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
             ),
           ),
           Center(
-            child: CustomPaint(
-              size: const Size(scanSize, scanSize),
-              painter: HitsterFramePainter(),
+            child: Breathing(
+              child: CustomPaint(
+                size: Size(scanSize, scanSize),
+                painter: HitsterFramePainter(),
+              ),
             ),
           ),
           Positioned(
             top: (screenSize.height / 2) + (scanSize / 2) + 30,
             left: 0,
             right: 0,
-            child: const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 40),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
               child: Text(
-                'Scanne die Rückseite der nächsten Hitster-Karte',
+                context.l10n.scanHint,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
                   fontWeight: FontWeight.w400,
@@ -173,22 +185,26 @@ class _QrCodeScannerPageState extends State<QrCodeScannerPage> {
             ),
           ),
           Positioned(
-            bottom: 60,
-            left: 0,
-            right: 0,
+            bottom: isLow ? 20 : 60,
+            left: isLow ? null : 0,
+            right: isLow ? 20 : 0,
             child: Center(
-              child: IconButton(
-                icon: ValueListenableBuilder(
-                  valueListenable: _controller,
-                  builder: (context, state, _) => Icon(
-                    state.torchState == TorchState.on
-                        ? Icons.flashlight_off_rounded
-                        : Icons.flashlight_on_rounded,
-                    color: Colors.white,
-                    size: 40,
-                  ),
-                ),
-                onPressed: _toggleTorch,
+              child: ValueListenableBuilder(
+                valueListenable: _controller,
+                // Webcams haben keine Lampe
+                builder: (context, state, _) =>
+                    kIsWeb && state.torchState == TorchState.unavailable
+                    ? const SizedBox.shrink()
+                    : IconButton(
+                        icon: Icon(
+                          state.torchState == TorchState.on
+                              ? Icons.flashlight_off_rounded
+                              : Icons.flashlight_on_rounded,
+                          color: Colors.white,
+                          size: 40,
+                        ),
+                        onPressed: _toggleTorch,
+                      ),
               ),
             ),
           ),

@@ -1,0 +1,389 @@
+{
+  "@@locale": "de",
+  "help": "Hilfe",
+  "faqUrl": "https://hitstergame.com/de-de/faq/",
+  "settings": "Einstellungen",
+  "homeIntro": "JETZT GEHT'S LOS",
+  "homeSubtitle": "Das Musik-Kartenspiel",
+  "startGame": "STARTE EIN SPIEL",
+  "singlePlayer": "EINZELSPIEL",
+  "rulesUrl": "https://hitstergame.com/de-de/spielregeln/",
+  "readRules": "LIES DIE SPIELREGELN",
+  "browseSongs": "Alle Songs ansehen",
+  "searchSongs": "Titel, Interpret oder Jahr suchen",
+  "noSongFound": "Kein Song gefunden",
+  "sort": "Sortieren",
+  "sortCard": "Kartennummer",
+  "sortYear": "Jahr",
+  "sortTitle": "Titel",
+  "sortArtist": "Interpret",
+  "sortAscending": "Aufsteigend",
+  "sortDescending": "Absteigend",
+  "yearHint": "Im Zweifel gilt das Jahr auf der Karte.",
+  "noEditionFound": "Keine Version gefunden",
+  "searchEditions": "Land oder Version suchen",
+  "songCount": "{count} Songs",
+  "@songCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "songsLoadFailed": "Die Songs konnten nicht geladen werden.",
+  "allEditions": "ALLE {count} VERSIONEN",
+  "@allEditions": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "soloGoal": "10 richtige Songs gewinnen, 3 Fehler beenden das Spiel.",
+  "noRecord": "Noch kein Rekord",
+  "record": "Rekord: {score}",
+  "@record": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "dealCards": "KARTEN AUSTEILEN",
+  "offlineTitle": "KEINE\nINTERNETVERBINDUNG",
+  "offlineText": "Die Songs kommen von YouTube. Prüfe dein WLAN oder die mobilen Daten. Sobald du wieder verbunden bist, geht es von selbst weiter.",
+  "checking": "WIRD GEPRÜFT …",
+  "checkAgain": "ERNEUT PRÜFEN",
+  "cardLoadFailed": "Die Karte konnte nicht geladen werden.",
+  "unknownCodeTitle": "UPS, UNBEKANNTER\nQR-CODE!",
+  "unknownCodeText": "Du hast einen QR-Code gescannt, der nicht von einer Hitster-Karte stammt. Versuche es erneut!",
+  "playbackFailed": "SONG KONNTE NICHT\nABGESPIELT WERDEN",
+  "tryAgain": "ERNEUT VERSUCHEN",
+  "searchWikipedia": "Auf Wikipedia suchen",
+  "openInYoutube": "In YouTube öffnen",
+  "hideSolution": "Lösung verbergen",
+  "showSolution": "Lösung zeigen",
+  "pause": "Pause",
+  "play": "Abspielen",
+  "nextCard": "NÄCHSTE KARTE",
+  "scanHint": "Scanne die Rückseite der nächsten Hitster-Karte",
+  "secondsLeft": "Noch {seconds} s",
+  "@secondsLeft": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "livesLeft": "{lives} von {max} Leben",
+  "@livesLeft": {
+    "placeholders": {
+      "lives": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "correctOf": "{correct} von {goal} richtig",
+  "@correctOf": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "quitGame": "Spiel beenden",
+  "placeCard": "Einordnen {gap}",
+  "@placeCard": {
+    "placeholders": {
+      "gap": {
+        "type": "String"
+      }
+    }
+  },
+  "dragHint": "Karte gedrückt halten und in die Zeitleiste ziehen",
+  "placedHint": "Passt die Stelle? Du kannst sie noch ändern.",
+  "discardCount": "Ablage, {count, plural, =1{1 Karte} other{{count} Karten}}",
+  "@discardCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "discardPile": "Ablage",
+  "skipSong": "Song überspringen, einmal pro Spiel",
+  "cardPile": "Kartenstapel",
+  "tapToSkip": "Tippen zum\nÜberspringen",
+  "correct": "Richtig! +{points}",
+  "@correct": {
+    "placeholders": {
+      "points": {
+        "type": "int"
+      }
+    }
+  },
+  "wrong": "Leider falsch",
+  "belongs": "Sie gehört {gap}.",
+  "@belongs": {
+    "placeholders": {
+      "gap": {
+        "type": "String"
+      }
+    }
+  },
+  "gapBefore": "vor {year}",
+  "@gapBefore": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "gapAfter": "nach {year}",
+  "@gapAfter": {
+    "placeholders": {
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "gapBetween": "zwischen {from} und {to}",
+  "@gapBetween": {
+    "placeholders": {
+      "from": {
+        "type": "int"
+      },
+      "to": {
+        "type": "int"
+      }
+    }
+  },
+  "toResult": "ZUM ERGEBNIS",
+  "next": "WEITER",
+  "reveal": "AUFDECKEN",
+  "hiddenCardPause": "Verdeckte Karte, Song pausieren",
+  "hiddenCardPlay": "Verdeckte Karte, Song abspielen",
+  "won": "GESCHAFFT!",
+  "gameOver": "SPIEL VORBEI",
+  "pointsWith": "Punkte mit {correct} von {goal} Songs",
+  "@pointsWith": {
+    "placeholders": {
+      "correct": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "newRecord": "Neuer Rekord für «{pack}»!",
+  "@newRecord": {
+    "placeholders": {
+      "pack": {
+        "type": "String"
+      }
+    }
+  },
+  "yourTimeline": "Deine Zeitleiste",
+  "playAgain": "NOCHMAL SPIELEN",
+  "done": "FERTIG",
+  "quitTitle": "SPIEL BEENDEN?",
+  "quitText": "Der aktuelle Spielstand geht verloren.",
+  "keepPlaying": "WEITERSPIELEN",
+  "quit": "BEENDEN",
+  "autoPlay": "Automatisch abspielen",
+  "autoPlayText": "Der Song startet gleich nach dem Scannen.",
+  "remainingTime": "Restzeit anzeigen",
+  "remainingTimeText": "Balken unter dem Play-Knopf, der bis zur Pause abläuft.",
+  "audioOutput": "Audioausgabe",
+  "audioOutputText": "Lautsprecher, Kopfhörer oder Bluetooth-Gerät wählen.",
+  "offerSolution": "Lösung anbieten",
+  "offerSolutionText": "Jahr, Titel, Interpret und Cover auf Knopfdruck.",
+  "keepScreenOn": "Display immer anlassen",
+  "keepScreenOnText": "Auch beim Scannen und zwischen den Songs.",
+  "vibrateOnScan": "Beim Scannen vibrieren",
+  "vibrateOnScanText": "Kurze Vibration, sobald ein Code erkannt wird.",
+  "haptics": "Haptik",
+  "hapticsText": "Spürbare Rückmeldung in der ganzen App.",
+  "playSeconds": "Spielzeit",
+  "playSecondsText": "Pro Song, danach Pause.",
+  "fullSong": "Ganzer Song",
+  "invalidLink": "Der YouTube-Link dieser Karte ist ungültig.",
+  "offlineSong": "Du bist nicht mit dem Internet verbunden. Der Song lädt von selbst, sobald die Verbindung wieder da ist.",
+  "playerLoadFailed": "Der YouTube-Player konnte nicht geladen werden.",
+  "notEmbeddable": "Dieses Video darf nur in YouTube selbst abgespielt werden.",
+  "videoNotFound": "Dieses Video gibt es auf YouTube nicht mehr.",
+  "youtubeError": "YouTube meldet einen Fehler ({code}).",
+  "@youtubeError": {
+    "placeholders": {
+      "code": {
+        "type": "int"
+      }
+    }
+  },
+  "packAll": "Alles gemischt",
+  "packSwiss": "Schweiz",
+  "codeGlobal": "WELT",
+  "language": "Sprache",
+  "languageText": "Automatisch folgt dem Handy.",
+  "languageAuto": "Automatisch",
+  "seconds": "{count} Sekunden",
+  "sectionPlayback": "Wiedergabe",
+  "sectionScanning": "Karten scannen",
+  "sectionGeneral": "Allgemein",
+  "@seconds": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardStack": "KARTENSTAPEL",
+  "stackIntro": "Leg dieses Handy in die Mitte des Tisches. Die Codes scannt ihr mit einem anderen Handy.",
+  "shuffleCards": "KARTEN MISCHEN",
+  "timelines": "Zeitleisten führen",
+  "timelinesText": "Ziel sind 10 Karten pro Team. Bei Gleichstand gibt es ein Stechen.",
+  "teams": "Teams",
+  "team": "Team {number}",
+  "@team": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "teamTurn": "Team {number} ist dran",
+  "@teamTurn": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "teamWins": "TEAM {number} GEWINNT!",
+  "@teamWins": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "cardsLeft": "{count, plural, =1{Letzte Karte} other{Noch {count} Karten}}",
+  "@cardsLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stackCode": "QR-Code der obersten Karte",
+  "scanStack": "Mit einem anderen Handy scannen",
+  "whoGetsCard": "Wer bekommt die Karte?",
+  "nobodyNext": "NIEMAND, WEITER",
+  "stackEmpty": "Der Stapel ist leer.",
+  "reshuffle": "NEU MISCHEN",
+  "swapCard": "Andere Karte",
+  "nobodyResult": "NIEMAND, ZUM ERGEBNIS",
+  "lastRound": "Letzte Runde: Team {number} ist dran",
+  "@lastRound": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "tieBreak": "Stechen: Team {number} ist dran",
+  "@tieBreak": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "teamPlay": "TEAMSPIEL",
+  "teamGoal": "Ein Handy für alle, gespielt nach den offiziellen Regeln mit Chips und Anzweifeln. Ziel sind 10 Karten.",
+  "teamStatus": "{cards} von {goal} Karten, {chips, plural, =1{1 Chip} other{{chips} Chips}}",
+  "@teamStatus": {
+    "placeholders": {
+      "cards": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      },
+      "chips": {
+        "type": "int"
+      }
+    }
+  },
+  "chips": "{count, plural, =1{1 Chip} other{{count} Chips}}",
+  "@chips": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "skipForChip": "Überspringen\n−1 Chip",
+  "skipForChipLabel": "Song überspringen für 1 Chip",
+  "lockIn": "FESTLEGEN",
+  "anyDoubts": "Zweifelt jemand?",
+  "doubtHint": "Tippt auf euer Team und legt einen Chip dorthin, wo die Karte hingehört.",
+  "doubtWhere": "Team {number}: Wo gehört die Karte hin?",
+  "@doubtWhere": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "doubts": "Team {number} zweifelt",
+  "@doubts": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "challengeAt": "Chip von Team {number} {gap}",
+  "@challengeAt": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "gap": {
+        "type": "String"
+      }
+    }
+  },
+  "right": "Richtig!",
+  "steals": "Team {number} klaut die Karte!",
+  "@steals": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "knewSong": "Titel und Interpret gewusst: +1 Chip",
+  "buyHint": "Tippt oben auf euer Team, um für 3 Chips eine Karte zu kaufen.",
+  "buyCard": "KARTE KAUFEN: {price} CHIPS",
+  "@buyCard": {
+    "placeholders": {
+      "price": {
+        "type": "int"
+      }
+    }
+  },
+  "ruleName": "Titel und Interpret nennen, bevor ihr aufdeckt",
+  "ruleSkip": "Song überspringen",
+  "ruleDoubt": "Ein anderes Team anzweifeln",
+  "ruleBuy": "Karte ohne Raten kaufen",
+  "draw": "UNENTSCHIEDEN!"
+}

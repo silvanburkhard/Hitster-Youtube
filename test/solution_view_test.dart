@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hitster_youtube/l10n/app_localizations.dart';
+import 'package:hitster_youtube/services/app_locale.dart';
 import 'package:hitster_youtube/pages/solution_view.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -8,6 +10,9 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        locale: const Locale('de'),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: Center(
           child: SizedBox(
             width: 280,
