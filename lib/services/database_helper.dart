@@ -9,7 +9,7 @@ class DatabaseHelper {
 
   // Bei jeder Änderung an assets/hitster-de.db erhöhen, sonst behalten
   // bestehende Installationen ihre alte Kopie.
-  static const int _assetDbVersion = 3;
+  static const int _assetDbVersion = 8;
 
   DatabaseHelper._init();
 
